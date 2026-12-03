@@ -1,0 +1,9 @@
+{
+  "app": "example",
+  "install": "COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack yarn install --frozen-lockfile --non-interactive && cd ios && pod install",
+  "metro": "node node_modules/react-native/cli.js start --host 127.0.0.1 --port $PORT --no-interactive",
+  "bundleId": "com.github.meedaan.ReactNativeShareMenuExample",
+  "workspace": "ios/Test.xcworkspace",
+  "scheme": "Test",
+  "profile": "debug"
+}

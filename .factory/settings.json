@@ -4,5 +4,6 @@
     "cd example && yarn install --frozen-lockfile --non-interactive",
     "cd example && yarn lint",
     "cd example && yarn test --ci"
-  ]
+  ],
+  "evidence": { "platform": "ios", "build_timeout_min": 30, "ready_timeout_s": 120 }
 }
