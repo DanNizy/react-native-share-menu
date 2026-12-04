@@ -10,6 +10,7 @@ import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
+import com.facebook.react.bridge.TurboModule;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
 
 import android.app.Activity;
@@ -21,7 +22,7 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 
-public class ShareMenuModule extends ReactContextBaseJavaModule implements ActivityEventListener {
+public class ShareMenuModule extends ReactContextBaseJavaModule implements ActivityEventListener, TurboModule {
 
   // Events
   final String NEW_SHARE_EVENT = "NewShareEvent";

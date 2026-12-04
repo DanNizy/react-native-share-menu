@@ -9,12 +9,16 @@ import Foundation
 import MobileCoreServices
 
 @objc(ShareMenuReactView)
-public class ShareMenuReactView: NSObject {
+public class ShareMenuReactView: NSObject, RCTTurboModule {
     static var viewDelegate: ReactShareViewDelegate?
 
     @objc
     static public func requiresMainQueueSetup() -> Bool {
         return false
+    }
+
+    static func moduleName() -> String! {
+        return "ShareMenuReactView"
     }
 
     public static func attachViewDelegate(_ delegate: ReactShareViewDelegate!) {
