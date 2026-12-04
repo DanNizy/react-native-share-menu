@@ -1,9 +1,9 @@
 {
-  "install": ["cd example && yarn install --frozen-lockfile --non-interactive"],
+  "install": ["cd example && yarn --no-default-rc install --frozen-lockfile --non-interactive"],
   "verify": [
-    "cd example && yarn install --frozen-lockfile --non-interactive",
-    "cd example && yarn lint",
-    "cd example && yarn test --ci"
+    "cd example && yarn --no-default-rc install --frozen-lockfile --non-interactive",
+    "cd example && yarn --no-default-rc lint",
+    "cd example && yarn --no-default-rc test --ci --no-watchman"
   ],
   "evidence": { "platform": "ios", "build_timeout_min": 30, "ready_timeout_s": 120 }
 }
