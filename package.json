@@ -25,16 +25,24 @@
   "codegenConfig": {
     "libraries": [
       {
-        "name": "RNShareMenu",
+        "name": "ShareMenu",
         "type": "all",
         "jsSrcsDir": "src",
         "android": {
-          "libraryName": "RNShareMenu",
-          "moduleName": "RNShareMenu",
+          "libraryName": "ShareMenu",
+          "moduleName": "ShareMenu",
           "javaPackageName": "com.meedan"
         },
         "ios": {
-          "moduleName": "RNShareMenu"
+          "moduleName": "ShareMenu"
+        }
+      },
+      {
+        "name": "ShareMenuReactView",
+        "type": "all",
+        "jsSrcsDir": "src",
+        "ios": {
+          "moduleName": "ShareMenuReactView"
         }
       }
     ]
