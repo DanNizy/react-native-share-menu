@@ -1,23 +1,35 @@
-import { NativeModules, NativeEventEmitter } from "react-native";
+import { NativeModules, NativeEventEmitter, TurboModuleRegistry } from "react-native";
 
-const { ShareMenu } = NativeModules;
+let ShareMenu;
+try {
+  ShareMenu = TurboModuleRegistry.getEnforcing('ShareMenu');
+} catch (e) {
+  ShareMenu = NativeModules.ShareMenu;
+}
 
 const EventEmitter = new NativeEventEmitter(ShareMenu);
 
 const NEW_SHARE_EVENT_NAME = "NewShareEvent";
 
+let ShareMenuReactViewNative;
+try {
+  ShareMenuReactViewNative = TurboModuleRegistry.getEnforcing('ShareMenuReactView');
+} catch (e) {
+  ShareMenuReactViewNative = NativeModules.ShareMenuReactView;
+}
+
 export const ShareMenuReactView = {
   dismissExtension(error = null) {
-    NativeModules.ShareMenuReactView.dismissExtension(error);
+    ShareMenuReactViewNative.dismissExtension(error);
   },
   openApp() {
-    NativeModules.ShareMenuReactView.openApp();
+    ShareMenuReactViewNative.openApp();
   },
   continueInApp(extraData = null) {
-    NativeModules.ShareMenuReactView.continueInApp(extraData);
+    ShareMenuReactViewNative.continueInApp(extraData);
   },
   data() {
-    return NativeModules.ShareMenuReactView.data();
+    return ShareMenuReactViewNative.data();
   },
 };
 

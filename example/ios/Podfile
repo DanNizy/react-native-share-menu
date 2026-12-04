@@ -3,12 +3,15 @@ require_relative '../node_modules/react-native/scripts/react_native_pods'
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
+newArchEnabled = ENV['newArchEnabled'] == 'true'
+
 target 'Test' do
   config = use_native_modules!
 
   use_react_native!(
     :path => config[:reactNativePath],
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :new_arch_enabled => newArchEnabled
   )
 
   target 'TestTests' do

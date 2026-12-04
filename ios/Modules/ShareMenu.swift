@@ -1,5 +1,5 @@
 @objc(ShareMenu)
-class ShareMenu: RCTEventEmitter {
+class ShareMenu: RCTEventEmitter, RCTTurboModule {
 
     private(set) static var _shared: ShareMenu?
     @objc public static var shared: ShareMenu
@@ -111,7 +111,11 @@ class ShareMenu: RCTEventEmitter {
         callback([data as Any])
         sharedData = []
     }
-    
+
+    static func moduleName() -> String! {
+        return "ShareMenu"
+    }
+
     func dispatchEvent(with data: [[String:String]], and extraData: [String:Any]?) {
         guard hasListeners else { return }
 

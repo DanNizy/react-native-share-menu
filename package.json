@@ -21,5 +21,30 @@
   },
   "homepage": "https://github.com/meedan/react-native-share-menu",
   "license": "MIT",
-  "readmeFilename": "README.md"
+  "readmeFilename": "README.md",
+  "codegenConfig": {
+    "libraries": [
+      {
+        "name": "ShareMenu",
+        "type": "all",
+        "jsSrcsDir": "src",
+        "android": {
+          "libraryName": "ShareMenu",
+          "moduleName": "ShareMenu",
+          "javaPackageName": "com.meedan"
+        },
+        "ios": {
+          "moduleName": "ShareMenu"
+        }
+      },
+      {
+        "name": "ShareMenuReactView",
+        "type": "all",
+        "jsSrcsDir": "src",
+        "ios": {
+          "moduleName": "ShareMenuReactView"
+        }
+      }
+    ]
+  }
 }
