@@ -25,9 +25,6 @@
   "codegenConfig": {
     "name": "RNShareMenuSpec",
     "type": "modules",
-    "jsSrcsDir": "src",
-    "android": {
-      "javaPackageName": "com.meedan"
-    }
+    "jsSrcsDir": "src"
   }
 }
