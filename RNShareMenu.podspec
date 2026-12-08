@@ -16,6 +16,10 @@ Pod::Spec.new do |s|
 
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
+  # The Turbo Module conformance in the .mm files is C++, so every target that
+  # links this pod — a Share Extension built from Swift sources included —
+  # needs the C++ runtime it would otherwise not pull in.
+  s.libraries = "c++"
   s.exclude_files = [
     "ios/ShareViewController.swift",
     "ios/ReactShareViewController.swift",
@@ -23,5 +27,9 @@ Pod::Spec.new do |s|
   ]
 
 
-  s.dependency "React"
+  if respond_to?(:install_modules_dependencies, true)
+    install_modules_dependencies(s)
+  else
+    s.dependency "React-Core"
+  end
 end

@@ -1,6 +1,6 @@
 require_relative '../node_modules/react-native/scripts/react_native_pods'
 
-platform :ios, min_ios_version_supported
+platform :ios, '16.0'
 prepare_react_native_project!
 
 target 'Test' do
@@ -28,6 +28,11 @@ post_install do |installer|
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
       config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'NO'
+      # react_native_post_install clamps every pod to React Native's own minimum
+      # (15.1), and RNShareMenu's podspec declares iOS 9.0 for its consumers.
+      # Below 15.4 the Swift compiler autolinks swiftCompatibility56, which the
+      # simulator toolchain no longer ships.
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
     end
   end
 end
