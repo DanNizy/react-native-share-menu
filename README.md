@@ -177,6 +177,11 @@ Or check the "example" directory for an example application.
 
 ## Releasing a new version
 
+Do not publish before Android codegen is wired up (`apply plugin: "com.facebook.react"` plus a `react { … }`
+block in `android/build.gradle`). `package.json`'s `codegenConfig` makes React Native's autolinking
+`#include <RNShareMenuSpec.h>` in every New Architecture Android app, and nothing generates that header yet, so
+publishing first breaks those apps' native build.
+
 `$ npm version <minor|major|patch> && npm publish`
 
 ## Credits
