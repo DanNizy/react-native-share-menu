@@ -5,5 +5,11 @@
     "cd example && yarn --no-default-rc lint",
     "cd example && yarn --no-default-rc test --ci --no-watchman"
   ],
-  "evidence": { "platform": "ios", "build_timeout_min": 30, "ready_timeout_s": 120 }
+  "evidence": {
+    "platform": "mobile",
+    "simulator": "devd",
+    "devices": ["ios", "android"],
+    "build_timeout_min": 30,
+    "ready_timeout_s": 120
+  }
 }
