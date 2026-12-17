@@ -36,7 +36,7 @@ public class ShareMenuPackage extends BaseReactPackage implements ReactPackage {
               ShareMenuModule.NAME,
               ShareMenuModule.class.getName(),
               false, // canOverrideExistingModule
-              false, // needsEagerInit
+              true, // needsEagerInit: the constructor registers the activity listener that catches shares
               false, // isCxxModule
               true // isTurboModule
           ));
