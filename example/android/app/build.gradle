@@ -4,6 +4,10 @@ apply plugin: "com.facebook.react"
 
 react {
     autolinkLibrariesWithApp()
+
+    // Bundle the JS into every variant, debug included, so the app also starts on an emulator that
+    // cannot reach Metro. When Metro is reachable the debug build still loads from it.
+    debuggableVariants = []
 }
 
 android {
